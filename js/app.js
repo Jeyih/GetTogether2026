@@ -92,14 +92,4 @@
     box.appendChild(el);
   });
 
-  window.App = window.App || {};
-  window.App.enter = function () {
-    var envelope = document.getElementById('envelope');
-    envelope.classList.add('leaving');
-    setTimeout(function () {
-      envelope.classList.remove('active');
-      document.getElementById('app').classList.add('active');
-    }, 400);
-  };
-
 })();
