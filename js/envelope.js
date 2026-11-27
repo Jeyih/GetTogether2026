@@ -5,5 +5,5 @@
   setTimeout(function () {
     document.getElementById('envelope').classList.add('leaving');
     setTimeout(function () { window.location.replace('invitation.html?from=landing'); }, 400);
-  }, 5000);
+  }, 4600);
 })();
