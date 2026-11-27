@@ -9,27 +9,46 @@
 </head>
 <body class="admin">
 <main class="adminwrap">
-  <p class="eyebrow">ORGANIZER PORTAL</p>
-  <h1>Get Together Guest List</h1>
-  <form id="login" class="panel" novalidate>
-    <label class="f">Email<input type="text" id="email" autocomplete="username"></label>
+  <header class="admin-header">
+    <a class="admin-brand" href="index.html" aria-label="Get Together invitation">
+      <img src="pic/10th%20aniv%20logo.webp" alt="" width="42" height="42">
+      <span><b>MACABULOS</b><small>10th Year Anniversary</small></span>
+    </a>
+    <button class="btn ghost admin-signout hide" id="out" type="button">Sign out</button>
+  </header>
+
+  <section class="admin-heading" aria-labelledby="adminTitle">
+    <h1 id="adminTitle">Get Together Guest List</h1>
+  </section>
+
+  <form id="login" class="admin-login" novalidate>
+    <div class="admin-login-heading">
+    </div>
+    <label class="f">Email<input type="email" id="email" autocomplete="username"></label>
     <label class="f">Password<input type="password" id="pass" autocomplete="current-password"></label>
     <p class="err" id="loginErr" role="alert"></p>
-    <button class="btn block" type="submit">Mag-login</button>
+    <button class="btn block" type="submit">Sign in</button>
   </form>
-  <section id="board" class="hide">
+
+  <section id="board" class="hide" aria-label="Guest list dashboard">
     <div class="stats">
-      <div><b id="sTotal">0</b><span>Mga RSVP</span></div>
-      <div><b id="sAttending">0</b><span>Kumpirmadong bisita</span></div>
-      <div><b id="sDeclined">0</b><span>Hindi makakadalo</span></div>
+      <div class="stat-card"><span>Total RSVPs</span><b id="sTotal">0</b></div>
+      <div class="stat-card"><span>Confirmed guests</span><b id="sAttending">0</b></div>
+      <div class="stat-card"><span>Unable to attend</span><b id="sDeclined">0</b></div>
     </div>
-    <div class="two">
-      <button class="btn ghost" id="csv" type="button">I-download ang CSV</button>
-      <button class="btn ghost" id="out" type="button">Mag-logout</button>
+    <div class="category-toolbar">
+      <div class="category-filters" id="categoryFilters" role="group" aria-labelledby="categoryFilterLabel">
+        <button class="category-filter" type="button" data-category="all" aria-pressed="true">ALL</button>
+        <button class="category-filter" type="button" data-category="Buklod" aria-pressed="false">Buklod</button>
+        <button class="category-filter" type="button" data-category="Kadiwa" aria-pressed="false">Kadiwa</button>
+        <button class="category-filter" type="button" data-category="Binhi" aria-pressed="false">Binhi</button>
+        <button class="category-filter" type="button" data-category="PNK" aria-pressed="false">PNK</button>
+      </div>
     </div>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>Pangalan</th><th>Contact</th><th>Kategorya</th><th>Get Together</th><th>Bisita</th><th>Mensahe</th><th>Petsa</th></tr></thead>
+        <caption class="sr-only">Get Together RSVP responses</caption>
+        <thead><tr><th>Name</th><th>Contact</th><th>Category</th><th>Attending</th><th>Guests</th><th>Note</th><th>Date</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>

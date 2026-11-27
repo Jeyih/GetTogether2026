@@ -6,6 +6,9 @@
   var login = document.getElementById('login');
   var board = document.getElementById('board');
   var loginErr = document.getElementById('loginErr');
+  var signOut = document.getElementById('out');
+  var categoryFilters = document.getElementById('categoryFilters');
+  var activeCategory = 'all';
 
   function configured() {
     return C && typeof C.supabaseUrl === 'string' && typeof C.supabaseKey === 'string' &&
@@ -16,8 +19,8 @@
     client = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
   } else {
     loginErr.textContent = configured()
-      ? 'Hindi ma-load ang Supabase. Suriin ang koneksyon at subukan muli.'
-      : 'Hindi pa nakakonekta ang Supabase. Ilagay ang URL at anon key sa js/config.js.';
+      ? 'Could not load Supabase. Check your connection and try again.'
+      : 'Supabase is not configured. Add the project URL and publishable key in js/config.js.';
   }
 
   function esc(s) {
@@ -26,30 +29,52 @@
 
   function render() {
     var attending = 0, declined = 0;
-    var html = data.map(function (r) {
+    data.forEach(function (r) {
       var isAttending = r.attend_anniversary || r.attend_party;
       if (isAttending) attending += r.guests;
       else declined += 1;
-      return '<tr><td>' + esc(r.full_name) + '</td><td>' + esc(r.contact) + '</td><td>' +
-        esc(r.category) + '</td><td>' +
-        (isAttending ? 'Oo' : 'Hindi') + '</td><td>' + r.guests + '</td><td>' +
-        esc(r.note) + '</td><td>' + new Date(r.created_at).toLocaleDateString() + '</td></tr>';
+    });
+
+    var visibleRows = activeCategory === 'all'
+      ? data
+      : data.filter(function (r) { return r.category === activeCategory; });
+    var html = visibleRows.map(function (r) {
+      var isAttending = r.attend_anniversary || r.attend_party;
+      return '<tr><td data-label="Name">' + esc(r.full_name) + '</td><td data-label="Contact">' +
+        esc(r.contact) + '</td><td data-label="Category">' + esc(r.category) +
+        '</td><td data-label="Attending">' + (isAttending ? 'Yes' : 'No') +
+        '</td><td data-label="Guests">' + r.guests + '</td><td data-label="Note">' +
+        esc(r.note) + '</td><td data-label="Date">' +
+        new Date(r.created_at).toLocaleDateString() + '</td></tr>';
     }).join('');
-    document.getElementById('rows').innerHTML = html || '<tr><td colspan="7">Wala pang sumasagot.</td></tr>';
+    document.getElementById('rows').innerHTML = html ||
+      '<tr class="empty-row"><td colspan="7">' +
+      (data.length ? 'No guests in this category.' : 'No responses yet.') + '</td></tr>';
     document.getElementById('sTotal').textContent = data.length;
     document.getElementById('sAttending').textContent = attending;
     document.getElementById('sDeclined').textContent = declined;
   }
 
+  Array.prototype.forEach.call(categoryFilters.querySelectorAll('button[data-category]'), function (button) {
+    button.addEventListener('click', function () {
+      activeCategory = button.getAttribute('data-category');
+      Array.prototype.forEach.call(categoryFilters.querySelectorAll('button[data-category]'), function (filter) {
+        filter.setAttribute('aria-pressed', filter === button ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
   function fetchRows() {
     client.from('rsvps').select('*').order('created_at', { ascending: false }).then(function (res) {
-      if (res.error) { loginErr.textContent = 'Hindi mabasa ang listahan. Tiyaking admin ang account na ito.'; return; }
+      if (res.error) { loginErr.textContent = 'Could not load RSVPs. Make sure this account has admin access.'; return; }
       data = res.data || [];
       login.classList.add('hide');
       board.classList.remove('hide');
+      signOut.classList.remove('hide');
       render();
     }).catch(function () {
-      loginErr.textContent = 'Walang koneksyon. Subukan muli.';
+      loginErr.textContent = 'Connection error. Please try again.';
     });
   }
 
@@ -61,52 +86,36 @@
       email: document.getElementById('email').value.trim(),
       password: document.getElementById('pass').value
     }).then(function (res) {
-      if (res.error) { loginErr.textContent = 'Mali ang email o password.'; return; }
+      if (res.error) { loginErr.textContent = 'Incorrect email or password.'; return; }
+      signOut.classList.remove('hide');
       fetchRows();
     }).catch(function () {
-      loginErr.textContent = 'Hindi makakonekta sa Supabase. Subukan muli.';
+      loginErr.textContent = 'Could not connect to Supabase. Please try again.';
     });
   });
 
-  document.getElementById('out').addEventListener('click', function () {
+  signOut.addEventListener('click', function () {
     if (!client) return;
     client.auth.signOut().then(function (res) {
-      if (res.error) { loginErr.textContent = 'Hindi makapag-logout. Subukan muli.'; return; }
+      if (res.error) { loginErr.textContent = 'Could not sign out. Please try again.'; return; }
       data = [];
       board.classList.add('hide');
       login.classList.remove('hide');
+      signOut.classList.add('hide');
     }).catch(function () {
-      loginErr.textContent = 'Hindi makapag-logout. Subukan muli.';
+      loginErr.textContent = 'Could not sign out. Please try again.';
     });
-  });
-
-  document.getElementById('csv').addEventListener('click', function () {
-    var head = ['full_name', 'contact', 'category', 'attending', 'guests', 'note', 'created_at'];
-    var lines = [head.join(',')].concat(data.map(function (r) {
-      var row = {
-        full_name: r.full_name,
-        contact: r.contact,
-        category: r.category,
-        attending: r.attend_anniversary || r.attend_party,
-        guests: r.guests,
-        note: r.note,
-        created_at: r.created_at
-      };
-      return head.map(function (k) { return '"' + String(row[k] == null ? '' : row[k]).replace(/"/g, '""') + '"'; }).join(',');
-    }));
-    var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'rsvp-guests.csv';
-    a.click();
   });
 
   if (client) {
     client.auth.getSession().then(function (res) {
-      if (res.error) { loginErr.textContent = 'Hindi masuri ang kasalukuyang login. Mag-login muli.'; return; }
-      if (res.data && res.data.session) fetchRows();
+      if (res.error) { loginErr.textContent = 'Could not check the current session. Please sign in again.'; return; }
+      if (res.data && res.data.session) {
+        signOut.classList.remove('hide');
+        fetchRows();
+      }
     }).catch(function () {
-      loginErr.textContent = 'Hindi masuri ang kasalukuyang login. Mag-login muli.';
+      loginErr.textContent = 'Could not check the current session. Please sign in again.';
     });
   }
 })();
