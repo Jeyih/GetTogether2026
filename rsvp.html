@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fil">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#34483d">
+    <title>Get Together | RSVP</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <section class="screen active" aria-label="RSVP">
+        <header class="top">
+          <div class="brand-mark" aria-hidden="true">GT</div>
+          <div>
+            <b id="churchName"></b>
+            <span>10th Year Anniversary</span>
+          </div>
+        </header>
+
+        <div class="pages">
+          <article class="page show">
+            <div id="formWrap">
+              <h1>RSVP</h1>
+              <p class="muted lead">Ipaalam sa amin kung makakasama ka sa Get Together.</p>
+              <form id="form" novalidate>
+                <label class="f">
+                  Pangalan
+                  <input type="text" id="firstName" autocomplete="given-name" maxlength="60" minlength="3" aria-describedby="firstNameError" required>
+                  <span class="field-error" id="firstNameError" aria-live="polite"></span>
+                </label>
+                <label class="f">
+                  Apelyido
+                  <input type="text" id="lastName" autocomplete="family-name" maxlength="60" minlength="3" aria-describedby="lastNameError" required>
+                  <span class="field-error" id="lastNameError" aria-live="polite"></span>
+                </label>
+                <label class="f">
+                  Numero ng telepono (opsyonal)
+                  <input type="tel" id="contact" autocomplete="tel" inputmode="numeric" pattern="[0-9]*" maxlength="15" aria-describedby="contactError">
+                  <span class="field-error" id="contactError" aria-live="polite"></span>
+                </label>
+                <fieldset class="legend" aria-label="Pagdalo sa Get Together">
+                  <legend>Makakadalo ka ba?</legend>
+                  <label class="check">
+                    <input type="radio" name="attendance" id="attendYes" value="yes" checked>
+                    <span>Oo, makakasama ako</span>
+                  </label>
+                  <label class="check">
+                    <input type="radio" name="attendance" id="attendNo" value="no">
+                    <span>Hindi ako makakadalo</span>
+                  </label>
+                </fieldset>
+                <fieldset class="legend" id="categoryBox" aria-describedby="categoryError">
+                  <legend>Kategorya</legend>
+                  <label class="check">
+                    <input type="radio" name="category" value="married" required>
+                    <span>Married</span>
+                  </label>
+                  <label class="check">
+                    <input type="radio" name="category" value="adult" required>
+                    <span>Adult</span>
+                  </label>
+                  <label class="check">
+                    <input type="radio" name="category" value="teen" required>
+                    <span>Teen</span>
+                  </label>
+                  <label class="check">
+                    <input type="radio" name="category" value="kids" required>
+                    <span>Kids</span>
+                  </label>
+                  <span class="field-error" id="categoryError" aria-live="polite"></span>
+                </fieldset>
+                <p class="err" id="err" role="alert"></p>
+                <button class="btn block" id="submit" type="submit">Ipadala ang RSVP</button>
+              </form>
+            </div>
+            <div id="done" class="hide"></div>
+            <nav class="nav" aria-label="Mga pahina">
+              <a href="index.html">Paanyaya</a>
+              <a href="map.html">Mapa</a>
+              <a href="rsvp.html" aria-current="page">RSVP</a>
+            </nav>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/rsvp.js"></script>
+  </body>
+</html>

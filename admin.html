@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Get Together | Guest List</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin">
+<main class="adminwrap">
+  <p class="eyebrow">ORGANIZER PORTAL</p>
+  <h1>Get Together Guest List</h1>
+  <form id="login" class="panel" novalidate>
+    <label class="f">Email<input type="text" id="email" autocomplete="username"></label>
+    <label class="f">Password<input type="password" id="pass" autocomplete="current-password"></label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn block" type="submit">Mag-login</button>
+  </form>
+  <section id="board" class="hide">
+    <div class="stats">
+      <div><b id="sTotal">0</b><span>Mga RSVP</span></div>
+      <div><b id="sAttending">0</b><span>Kumpirmadong bisita</span></div>
+      <div><b id="sDeclined">0</b><span>Hindi makakadalo</span></div>
+    </div>
+    <div class="two">
+      <button class="btn ghost" id="csv" type="button">I-download ang CSV</button>
+      <button class="btn ghost" id="out" type="button">Mag-logout</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Pangalan</th><th>Contact</th><th>Get Together</th><th>Bisita</th><th>Mensahe</th><th>Petsa</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

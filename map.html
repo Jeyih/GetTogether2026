@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fil">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#34483d">
+    <title>Get Together | Lokasyon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <section class="screen active" aria-label="Lokasyon">
+        <header class="top">
+          <div class="brand-mark" aria-hidden="true">GT</div>
+          <div>
+            <b id="churchName"></b>
+            <span>10th Year Anniversary</span>
+          </div>
+        </header>
+
+        <div class="pages">
+          <article class="page show">
+            <p class="eyebrow">HANAPIN KAMI</p>
+            <h1>Lokasyon</h1>
+            <div class="seg tabs" id="mapSeg" role="group" aria-label="Pumili ng lugar"></div>
+            <div id="map" role="application" aria-label="Mapa ng lugar"></div>
+            <div id="mapUnavailable" class="map-placeholder hide" role="status">
+              Ilalagay dito ang mapa kapag nakumpirma na ang lokasyon ng pagtitipon.
+            </div>
+            <div class="mapinfo">
+              <h2 id="mapTitle"></h2>
+              <p id="mapAddr" class="muted"></p>
+              <button class="btn ghost block" id="locate" type="button">Hanapin ako</button>
+              <p class="err" id="mapErr" role="alert"></p>
+            </div>
+            <nav class="nav" aria-label="Mga pahina">
+              <a href="index.html">Paanyaya</a>
+              <a href="map.html" aria-current="page">Mapa</a>
+              <a href="rsvp.html">RSVP</a>
+            </nav>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/map.js"></script>
+  </body>
+</html>
