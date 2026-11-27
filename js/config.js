@@ -1,7 +1,7 @@
 window.APP_CONFIG = {
   churchName: 'MACABULOS',
-  supabaseUrl: 'https://YOUR-PROJECT.supabase.co',
-  supabaseAnonKey: 'YOUR-ANON-KEY',
+  supabaseUrl: "https://yojipmlobbeuugzcucca.supabase.co",
+  supabaseKey: "sb_publishable_O1WuuMkYCE5GIIY5uJb6JQ_d0OJw2RR",
   mapTilerKey: 'pMnBOzNoAsPf0Hi27KTc',
   events: [
     {

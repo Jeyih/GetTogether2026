@@ -6,10 +6,11 @@
   document.getElementById('churchName').textContent = C.churchName;
 
   function configured() {
-    return C.supabaseUrl.indexOf('YOUR') === -1 && C.supabaseAnonKey.indexOf('YOUR') === -1;
+    return C && typeof C.supabaseUrl === 'string' && typeof C.supabaseKey === 'string' &&
+      C.supabaseUrl.indexOf('YOUR') === -1 && C.supabaseKey.indexOf('YOUR') === -1;
   }
   if (configured() && window.supabase) {
-    client = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+    client = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
   }
 
   var form = document.getElementById('form');
@@ -126,13 +127,19 @@
       categoryBox.querySelector('input').focus();
       return;
     }
-    if (!client) { err.textContent = 'Hindi pa nakakonekta ang Supabase. Ilagay ang URL at anon key sa js/config.js.'; return; }
+    if (!client) {
+      err.textContent = configured()
+        ? 'Hindi ma-load ang Supabase. Suriin ang koneksyon at subukan muli.'
+        : 'Hindi pa nakakonekta ang Supabase. Ilagay ang URL at anon key sa js/config.js.';
+      return;
+    }
     var row = {
       full_name: fullName,
       contact: phone || null,
       guests: going ? 1 : 0,
       attend_anniversary: going,
       attend_party: going,
+      category: going ? selectedCategory.value : null,
       note: null
     };
     submit.disabled = true;
