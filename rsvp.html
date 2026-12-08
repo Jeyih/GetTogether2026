@@ -22,6 +22,18 @@
             <b id="churchName"></b>
             <span>10th Year Anniversary</span>
           </div>
+          <button class="burger" type="button" aria-label="Buksan ang menu" aria-controls="site-nav" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <nav class="nav" id="site-nav" aria-label="Mga pahina">
+            <a href="invitation.html?from=nav">Paanyaya</a>
+            <a href="map.html">Mapa</a>
+            <a href="rsvp.html" aria-current="page">RSVP</a>
+            <a href="kasuotan.html">Kasuotan</a>
+            <a href="larawan.html">Mga Larawan</a>
+          </nav>
         </header>
 
         <div class="pages">
@@ -81,18 +93,15 @@
               </form>
             </div>
             <div id="done" class="hide"></div>
-            <nav class="nav" aria-label="Mga pahina">
-              <a href="invitation.html?from=nav">Paanyaya</a>
-              <a href="map.html">Mapa</a>
-              <a href="rsvp.html" aria-current="page">RSVP</a>
-            </nav>
           </article>
         </div>
+        <footer class="site-footer">©2026 GetTogether @Locale of Macabulos, This site is intended for the activity of Local of Macabulos</footer>
       </section>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
     <script src="js/config.js"></script>
     <script src="js/rsvp.js"></script>
+    <script src="js/navigation.js"></script>
   </body>
 </html>

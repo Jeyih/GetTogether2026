@@ -23,6 +23,18 @@
             <b id="churchName"></b>
             <span>10th Year Anniversary</span>
           </div>
+          <button class="burger" type="button" aria-label="Buksan ang menu" aria-controls="site-nav" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <nav class="nav" id="site-nav" aria-label="Mga pahina">
+            <a href="invitation.html?from=nav">Paanyaya</a>
+            <a href="map.html" aria-current="page">Mapa</a>
+            <a href="rsvp.html">RSVP</a>
+            <a href="kasuotan.html">Kasuotan</a>
+            <a href="larawan.html">Mga Larawan</a>
+          </nav>
         </header>
 
         <div class="pages">
@@ -40,18 +52,15 @@
               <button class="btn ghost block" id="locate" type="button">Hanapin ako</button>
               <p class="err" id="mapErr" role="alert"></p>
             </div>
-            <nav class="nav" aria-label="Mga pahina">
-              <a href="invitation.html?from=nav">Paanyaya</a>
-              <a href="map.html" aria-current="page">Mapa</a>
-              <a href="rsvp.html">RSVP</a>
-            </nav>
           </article>
         </div>
+        <footer class="site-footer">©2026 GetTogether @Locale of Macabulos, This site is intended for the activity of Local of Macabulos</footer>
       </section>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
     <script src="js/config.js"></script>
     <script src="js/map.js"></script>
+    <script src="js/navigation.js"></script>
   </body>
 </html>

@@ -6,11 +6,11 @@ window.APP_CONFIG = {
   events: [
     {
       id: 'get-together',
-      title: '10th Year Anniversary & Get Together',
+      title: 'Sama-samang selebrasyon at ika sampung taon ng macabulos',
       month: 'Disyembre 25, 2026',
-      startsAt: '2026-12-25T17:00:00+08:00',
       time: '5:00 PM',
-      venue: 'ST. Francis Homes subdivision',
+      startsAt: '2026-12-25T17:00:00+08:00',
+      venue: 'ST. Francis Homes subd.',
       lat: 15.458313,
       lng: 120.580737
     }

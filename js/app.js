@@ -69,23 +69,22 @@
     if (ev.startsAt) addCountdown(meta, ev.startsAt);
     el.appendChild(meta);
 
-    addText(el, 'h2', '', ev.title);
-    if (ev.subtitle) addText(el, 'p', 'event-subtitle', ev.subtitle);
-
-    if (ev.date || ev.time) {
+    if (ev.date) {
       var date = document.createElement('p');
-      if (ev.date) addText(date, 'b', '', ev.date);
-      if (ev.date && ev.time) date.appendChild(document.createTextNode(', '));
-      if (ev.time) date.appendChild(document.createTextNode(ev.time));
+      addText(date, 'b', '', ev.date);
       el.appendChild(date);
     }
+    if (ev.time) addText(el, 'p', '', ev.time);
 
     var location = [ev.venue, ev.address].filter(Boolean).join(', ');
     if (location) addText(el, 'p', 'muted', location);
 
+    addText(el, 'h2', '', ev.title);
+    if (ev.subtitle) addText(el, 'p', 'event-subtitle', ev.subtitle);
+
     var image = document.createElement('img');
     image.className = 'event-image';
-    image.src = 'pic/GetTogether.jpg';
+    image.src = 'pic/Poster.jpg';
     image.alt = 'Get Together event';
     el.appendChild(image);
 
