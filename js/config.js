@@ -11,6 +11,8 @@ window.APP_CONFIG = {
       time: '5:00 PM',
       startsAt: '2026-12-25T17:00:00+08:00',
       venue: 'ST. Francis Homes subd.',
+      mapTitle: 'Lokasyon ng Pagtitipon',
+      mapAddress: 'ST. Francis Homes subd.',
       lat: 15.458313,
       lng: 120.580737
     }

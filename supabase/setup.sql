@@ -62,7 +62,9 @@ create policy "public can submit valid rsvps"
         attend_anniversary = false
         and attend_party = false
         and guests = 0
-        and category is null
+        and category in ('Buklod', 'Kadiwa', 'Binhi', 'PNK')
+        and note is not null
+        and char_length(trim(note)) between 1 and 500
       )
     )
   );

@@ -55,10 +55,10 @@
     document.querySelectorAll('#mapSeg button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.id === current.id ? 'true' : 'false');
     });
-    document.getElementById('mapTitle').textContent = current.title;
-    document.getElementById('mapAddr').textContent = current.address
-      ? current.venue + ', ' + current.address
-      : current.venue;
+    document.getElementById('mapTitle').textContent = current.mapTitle || 'Lokasyon ng Pagtitipon';
+    document.getElementById('mapAddr').textContent = current.mapAddress
+      ? current.mapAddress
+      : (current.address ? current.venue + ', ' + current.address : current.venue);
     var mapElement = document.getElementById('map');
     var unavailable = document.getElementById('mapUnavailable');
     var locateButton = document.getElementById('locate');

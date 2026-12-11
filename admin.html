@@ -31,10 +31,10 @@
   </form>
 
   <section id="board" class="hide" aria-label="Guest list dashboard">
-    <div class="stats">
-      <div class="stat-card"><span>Total RSVPs</span><b id="sTotal">0</b></div>
-      <div class="stat-card"><span>Confirmed guests</span><b id="sAttending">0</b></div>
-      <div class="stat-card"><span>Unable to attend</span><b id="sDeclined">0</b></div>
+    <div class="stats" id="attendanceFilters" role="group" aria-label="Filter by attendance" aria-controls="rows">
+      <button class="stat-card" type="button" data-attendance="all" aria-pressed="true"><span>Total RSVPs</span><b id="sTotal">0</b></button>
+      <button class="stat-card" type="button" data-attendance="attending" aria-pressed="false"><span>Confirmed guests</span><b id="sAttending">0</b></button>
+      <button class="stat-card" type="button" data-attendance="declined" aria-pressed="false"><span>Unable to attend</span><b id="sDeclined">0</b></button>
     </div>
     <div class="category-toolbar">
       <div class="category-filters" id="categoryFilters" role="group" aria-labelledby="categoryFilterLabel">

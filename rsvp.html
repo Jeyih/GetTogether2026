@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#34483d">
     <title>Get Together | RSVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
-    <div class="app">
+    <div class="app rsvp-app">
       <section class="screen active" aria-label="RSVP">
         <header class="top">
           <img
@@ -37,8 +40,9 @@
         </header>
 
         <div class="pages">
-          <article class="page show">
+          <article class="page show rsvp-page">
             <div id="formWrap">
+              <p class="eyebrow rsvp-eyebrow">GET TOGETHER · 2026</p>
               <h1>RSVP</h1>
               <p class="muted lead">Ipaalam sa amin kung makakasama ka sa Get Together.</p>
               <form id="form" novalidate>
@@ -57,7 +61,7 @@
                   <input type="tel" id="contact" autocomplete="tel" inputmode="numeric" pattern="[0-9]*" maxlength="15" aria-describedby="contactError">
                   <span class="field-error" id="contactError" aria-live="polite"></span>
                 </label>
-                <fieldset class="legend" aria-label="Pagdalo sa Get Together">
+                <fieldset class="legend rsvp-options rsvp-attendance" aria-label="Pagdalo sa Get Together">
                   <legend>Makakadalo ka ba?</legend>
                   <label class="check">
                     <input type="radio" name="attendance" id="attendYes" value="yes" checked>
@@ -68,7 +72,7 @@
                     <span>Hindi ako makakadalo</span>
                   </label>
                 </fieldset>
-                <fieldset class="legend" id="categoryBox" aria-describedby="categoryError">
+                <fieldset class="legend rsvp-options rsvp-categories" id="categoryBox" aria-describedby="categoryError">
                   <legend>Kategorya</legend>
                   <label class="check">
                     <input type="radio" name="category" value="Buklod" required>
@@ -88,6 +92,11 @@
                   </label>
                   <span class="field-error" id="categoryError" aria-live="polite"></span>
                 </fieldset>
+                <label class="f">
+                  <span id="noteLabel">Tala (opsyonal)</span>
+                  <textarea id="note" maxlength="500" rows="4" placeholder="May nais ka bang idagdag?" aria-describedby="noteError"></textarea>
+                  <span class="field-error" id="noteError" aria-live="polite"></span>
+                </label>
                 <p class="err" id="err" role="alert"></p>
                 <button class="btn block" id="submit" type="submit">Ipadala ang RSVP</button>
               </form>

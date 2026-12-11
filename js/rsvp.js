@@ -23,6 +23,9 @@
   var submit = document.getElementById('submit');
   var firstNameInput = document.getElementById('firstName');
   var lastNameInput = document.getElementById('lastName');
+  var noteInput = document.getElementById('note');
+  var noteLabel = document.getElementById('noteLabel');
+  var noteError = document.getElementById('noteError');
   var firstNameError = document.getElementById('firstNameError');
   var lastNameError = document.getElementById('lastNameError');
   var contactError = document.getElementById('contactError');
@@ -105,6 +108,7 @@
     var lastName = lastNameInput.value.trim();
     var fullName = firstName + ' ' + lastName;
     var phone = contact.value.trim();
+    var note = noteInput.value.trim();
     err.textContent = '';
     if (!validateName(firstNameInput, firstNameError, 'Pangalan', true)) { firstNameInput.focus(); return; }
     if (!validateName(lastNameInput, lastNameError, 'Apelyido', true)) { lastNameInput.focus(); return; }
@@ -121,8 +125,14 @@
       return;
     }
     var going = attendYes.checked;
+    if (!going && !note) {
+      noteError.textContent = 'Ilagay kung bakit hindi ka makakadalo.';
+      noteInput.setAttribute('aria-invalid', 'true');
+      noteInput.focus();
+      return;
+    }
     var selectedCategory = form.querySelector('input[name="category"]:checked');
-    if (going && !selectedCategory) {
+    if (!selectedCategory) {
       categoryError.textContent = 'Pumili ng kategorya.';
       categoryBox.querySelector('input').focus();
       return;
@@ -139,8 +149,8 @@
       guests: going ? 1 : 0,
       attend_anniversary: going,
       attend_party: going,
-      category: going ? selectedCategory.value : null,
-      note: null
+      category: selectedCategory.value,
+      note: note || null
     };
     submit.disabled = true;
     submit.textContent = 'Ipinapadala...';
@@ -158,11 +168,24 @@
   });
 
   function toggleCategory() {
-    categoryBox.classList.toggle('hide', !attendYes.checked);
+    noteInput.required = attendNo.checked;
+    noteInput.placeholder = attendNo.checked
+      ? 'Bakit hindi ka makakadalo?'
+      : 'May nais ka bang idagdag?';
+    noteLabel.textContent = attendNo.checked ? 'Dahilan (kinakailangan)' : 'Tala (opsyonal)';
     if (!attendYes.checked) {
       categoryError.textContent = '';
+    } else {
+      noteError.textContent = '';
+      noteInput.removeAttribute('aria-invalid');
     }
   }
+  noteInput.addEventListener('input', function () {
+    if (noteInput.value.trim()) {
+      noteError.textContent = '';
+      noteInput.removeAttribute('aria-invalid');
+    }
+  });
   categoryBox.addEventListener('change', function () {
     categoryError.textContent = '';
   });

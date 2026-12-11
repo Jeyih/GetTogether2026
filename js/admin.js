@@ -8,7 +8,9 @@
   var loginErr = document.getElementById('loginErr');
   var signOut = document.getElementById('out');
   var categoryFilters = document.getElementById('categoryFilters');
+  var attendanceFilters = document.getElementById('attendanceFilters');
   var activeCategory = 'all';
+  var activeAttendance = 'all';
 
   function configured() {
     return C && typeof C.supabaseUrl === 'string' && typeof C.supabaseKey === 'string' &&
@@ -35,9 +37,13 @@
       else declined += 1;
     });
 
-    var visibleRows = activeCategory === 'all'
-      ? data
-      : data.filter(function (r) { return r.category === activeCategory; });
+    var visibleRows = data.filter(function (r) {
+      var isAttending = r.attend_anniversary || r.attend_party;
+      var matchesCategory = activeCategory === 'all' || r.category === activeCategory;
+      var matchesAttendance = activeAttendance === 'all' ||
+        (activeAttendance === 'attending' ? isAttending : !isAttending);
+      return matchesCategory && matchesAttendance;
+    });
     var html = visibleRows.map(function (r) {
       var isAttending = r.attend_anniversary || r.attend_party;
       return '<tr><td data-label="Name">' + esc(r.full_name) + '</td><td data-label="Contact">' +
@@ -49,7 +55,7 @@
     }).join('');
     document.getElementById('rows').innerHTML = html ||
       '<tr class="empty-row"><td colspan="7">' +
-      (data.length ? 'No guests in this category.' : 'No responses yet.') + '</td></tr>';
+      (data.length ? 'No RSVPs match these filters.' : 'No responses yet.') + '</td></tr>';
     document.getElementById('sTotal').textContent = data.length;
     document.getElementById('sAttending').textContent = attending;
     document.getElementById('sDeclined').textContent = declined;
@@ -59,6 +65,16 @@
     button.addEventListener('click', function () {
       activeCategory = button.getAttribute('data-category');
       Array.prototype.forEach.call(categoryFilters.querySelectorAll('button[data-category]'), function (filter) {
+        filter.setAttribute('aria-pressed', filter === button ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  Array.prototype.forEach.call(attendanceFilters.querySelectorAll('button[data-attendance]'), function (button) {
+    button.addEventListener('click', function () {
+      activeAttendance = button.getAttribute('data-attendance');
+      Array.prototype.forEach.call(attendanceFilters.querySelectorAll('button[data-attendance]'), function (filter) {
         filter.setAttribute('aria-pressed', filter === button ? 'true' : 'false');
       });
       render();
